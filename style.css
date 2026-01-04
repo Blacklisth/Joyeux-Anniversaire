@@ -1,0 +1,108 @@
+:root{
+  --pink:#FFB6C1;
+  --gold:#FFD700;
+  --cream:#FFF8DC;
+  --violet:#DDA0DD;
+  --glass-bg: rgba(255,255,255,0.6);
+  --card-radius:16px;
+  --shadow: 8px 8px 24px rgba(0,0,0,0.08);
+  --accent: var(--violet);
+  --text:#222;
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,Arial;
+  background: linear-gradient(180deg,var(--cream),#fff);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-y:auto;
+}
+
+/* Glass / Neumorphism cards */
+.glass{
+  background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.35));
+  backdrop-filter: blur(8px) saturate(120%);
+  border-radius:var(--card-radius);
+  box-shadow: var(--shadow);
+  border:1px solid rgba(255,255,255,0.5);
+}
+
+/* Centering login */
+.center{display:flex;align-items:center;justify-content:center;height:100vh}
+.login-card{width:92%;max-width:420px;padding:28px;border-radius:14px;text-align:center}
+.login-card h1{font-family:'Playfair Display',serif;margin:0 0 12px;color:var(--pink)}
+.login-card input{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin:8px 0}
+.btn{padding:10px 14px;border-radius:10px;border:none;background:transparent;cursor:pointer}
+.btn.gold{background:linear-gradient(90deg,var(--gold),#ffda55);color:#222;font-weight:600}
+.hint{font-size:12px;color:#666}
+
+/* Hero */
+.hero{padding:20px;margin:16px;border-radius:18px;position:relative;overflow:hidden}
+.hero-inner{display:flex;gap:16px;align-items:center}
+.hero-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.6)}
+.hero-text h2{font-family:'Playfair Display',serif;margin:0 0 6px}
+.controls{display:flex;gap:8px;margin-top:8px}
+
+/* nav */
+.nav{display:flex;gap:8px;padding:10px;margin:16px;border-radius:12px;align-items:center;flex-wrap:wrap}
+.nav-btn{padding:8px 12px;border-radius:10px;border:none;background:transparent;cursor:pointer}
+.nav-btn.active{background:linear-gradient(90deg,var(--pink),var(--violet));color:#fff}
+
+/* pages */
+.page{display:none;padding:16px}
+.page.active{display:block}
+.content{max-width:980px;margin:12px auto}
+
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery-grid .photo{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;transition:transform .28s;box-shadow: 4px 6px 18px rgba(0,0,0,0.06)}
+.gallery-grid .photo:hover{transform:scale(1.03)}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:9999}
+.lightbox img{max-width:92%;max-height:80%;border-radius:12px}
+.hidden{display:none}
+
+/* guestbook */
+#guestForm{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px}
+#guestMsg{min-height:80px;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+.emoji-row{display:flex;gap:8px}
+.messages-list{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.messages-list li{background:linear-gradient(180deg,#fff,#FFF8DC);padding:10px;border-radius:10px;box-shadow: 4px 6px 18px rgba(0,0,0,0.03)}
+
+/* timeline */
+.timeline-list{padding-left:18px}
+.timeline-list li{margin:10px 0;padding:8px;border-left:3px solid var(--violet);padding-left:12px;background:rgba(255,255,255,0.6);border-radius:8px}
+
+/* balloons */
+.balloons{position:absolute;right:-20px;top:-20px;pointer-events:none}
+.balloon{width:64px;height:84px;border-radius:50% 50% 45% 45%;margin:10px;opacity:.95}
+.b1{background:linear-gradient(180deg,var(--pink),#ff90a0);transform:rotate(-10deg)}
+.b2{background:linear-gradient(180deg,var(--violet),#c0a0ff);transform:rotate(8deg)}
+.b3{background:linear-gradient(180deg,var(--gold),#ffd57f);transform:rotate(2deg)}
+
+/* confetti canvas */
+.confetti-canvas-wrap{position:fixed;inset:0;pointer-events:none;z-index:800}
+
+/* responsive mobile-first */
+@media(min-width:700px){
+  .hero-inner{padding:12px}
+  .gallery-grid .photo{height:220px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1000px){
+  .hero-photo{width:160px;height:160px}
+  .hero-inner{gap:28px}
+}
+
+/* dark mode */
+body.dark{
+  background: linear-gradient(180deg,#1b1020,#2a1a2f);
+  color:#eee;
+}
+body.dark .glass{background:linear-gradient(135deg, rgba(30,30,30,0.6), rgba(20,20,20,0.35));border:1px solid rgba(255,255,255,0.03)}
+body.dark .nav-btn.active{filter:brightness(1.1)}

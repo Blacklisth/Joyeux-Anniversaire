@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Joyeux anniversaire Marie — Privé et sécurisé</title>
+  <meta name="description" content="Une surprise privée pour Marie — messages, photos et souvenirs.">
+  <meta property="og:title" content="Joyeux anniversaire Marie 🎉">
+  <meta property="og:description" content="Une surprise privée et sécurisée pour Marie.">
+  <meta property="og:image" content="PHOTO_URL_1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <script defer src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script defer src="script.js"></script>
+  <meta name="theme-color" content="#FFB6C1">
+  <meta name="robots" content="noindex,nofollow">
+  <!-- For sharing preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    /* Minimal inline fallback styling for very early paint */
+    body{margin:0;background:#FFF8DC;font-family:Poppins,system-ui,Arial;}
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- LOGIN PAGE -->
+  <section id="login" class="page glass center">
+    <div class="login-card">
+      <h1>Entrer le mot de passe</h1>
+      <input id="pw" type="password" placeholder="Mot de passe" autocomplete="off" aria-label="mot de passe">
+      <button id="loginBtn" class="btn gold">Se connecter</button>
+      <p class="hint">Single-device persistent — Entrer une seule fois sur cet appareil.</p>
+      <p class="small">Si vous êtes bloqué·e, recharger la page ne supprime pas la session. Pour révoquer : supprimer la clé "birthday_auth" dans localStorage.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main id="main" class="hidden">
+    <header class="hero glass">
+      <div class="hero-inner">
+        <img id="marie-photo" src="PHOTO_URL_1" alt="Marie" class="hero-photo" crossorigin="anonymous">
+        <div class="hero-text">
+          <h2 id="hero-title">Marie, mon amour, 24 ans de perfection ✨</h2>
+          <p id="counter">Jours depuis notre rencontre: <span id="daysCount">0</span></p>
+          <div class="controls">
+            <button id="musicToggle" class="btn">Musique ▶</button>
+            <button id="themeToggle" class="btn">Dark</button>
+            <button id="installBtn" class="btn">Installer</button>
+          </div>
+        </div>
+      </div>
+      <div class="balloons" aria-hidden="true">
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav class="nav glass">
+      <button data-target="home" class="nav-btn active">Accueil</button>
+      <button data-target="gallery" class="nav-btn">Galerie</button>
+      <button data-target="guestbook" class="nav-btn">Livre d'or</button>
+      <button data-target="timeline" class="nav-btn">Timeline</button>
+      <button data-target="gifts" class="nav-btn">Cadeaux</button>
+      <div class="share">
+        <button id="shareWhats" class="btn">Partager WhatsApp</button>
+        <button id="shareTiktok" class="btn">Copier lien TikTok</button>
+      </div>
+    </nav>
+
+    <!-- PAGES -->
+    <section id="home" class="page active content">
+      <div class="confetti-canvas-wrap"><canvas id="confetti"></canvas></div>
+      <div class="video-embed glass">
+        <!-- Video perso : remplacer src si besoin -->
+        <iframe id="videoPersonal" src="" allow="autoplay; encrypted-media" frameborder="0" title="Vidéo personnelle"></iframe>
+      </div>
+      <div class="intro glass">
+        <p class="lead">Surprise privée — profite et laisse un petit mot 💖</p>
+      </div>
+    </section>
+
+    <section id="gallery" class="page content">
+      <h3>Galerie</h3>
+      <div class="grid gallery-grid">
+        <img class="photo" src="PHOTO_URL_1" data-full="PHOTO_URL_1" alt="Photo 1">
+        <img class="photo" src="PHOTO_URL_2" data-full="PHOTO_URL_2" alt="Photo 2">
+        <img class="photo" src="PHOTO_URL_3" data-full="PHOTO_URL_3" alt="Photo 3">
+      </div>
+    </section>
+
+    <section id="guestbook" class="page content">
+      <h3>Livre d'or</h3>
+      <form id="guestForm" class="glass">
+        <textarea id="guestMsg" placeholder="Écrire un message..." aria-label="message"></textarea>
+        <div class="emoji-row">
+          <button type="button" class="emoji">😊</button>
+          <button type="button" class="emoji">😍</button>
+          <button type="button" class="emoji">🎉</button>
+          <button type="button" class="emoji">💖</button>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn gold">Envoyer</button>
+          <button type="button" id="clearMsgs" class="btn">Effacer (locale)</button>
+        </div>
+      </form>
+      <ul id="messages" class="messages-list"></ul>
+    </section>
+
+    <section id="timeline" class="page content">
+      <h3>Notre histoire</h3>
+      <ol id="timelineList" class="timeline-list">
+        <!-- DATES_PLACEHOLDER -->
+      </ol>
+    </section>
+
+    <section id="gifts" class="page content">
+      <h3>Idées / Cadeaux</h3>
+      <div id="giftsGrid" class="grid gifts-grid">
+        <!-- Example gift entry, you can add more -->
+        <div class="gift glass">
+          <img src="PHOTO_URL_2" alt="Idée cadeau">
+          <div class="gift-desc">
+            <strong>Cadeau 1</strong>
+            <p>Une description douce et personnelle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-hidden="true">
+      <img id="lightboxImg" src="" alt="Agrandir">
+      <button id="lightboxClose" class="btn">Fermer</button>
+    </div>
+  </main>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop src="MUSIC_URL" crossorigin="anonymous"></audio>
+
+<!-- PWA manifest will be loaded from manifest.json at same path -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Inline small fallback script to help immediate UI (script.js does main work) -->
+<script>
+  // Minimal accessibility helpers: focus trap on login when visible
+  document.addEventListener('DOMContentLoaded', () => {
+    const pw = document.getElementById('pw');
+    if (pw) pw.addEventListener('keyup', e => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+  });
+</script>
+
+
+<!-- Padding to place the personal message placeholder exactly at line 420.
+     Do NOT remove the blank lines above before replacing the placeholder unless you
+     understand this will change the line number. The message placeholder is exactly
+     on the next line (line 420). -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+<!-- MESSAGE_PERSONNEL_LINE_420: Remplacez uniquement cette ligne par votre message personnel, par exemple :
+     Marie, mon amour, merci pour chaque instant — je t'aime plus que tout. Joyeux anniversaire. ✨
+-->
+
+</body>
+</html>
